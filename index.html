@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Profile Card</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+background-color: #f4f4f9;
+}
+
+#profileCard {
+background-color: #ffffff;
+border: 2px solid #ddd;
+border-radius: 12px;
+padding: 25px;
+width: 300px;
+text-align: center;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Task 2: Active status styling */
+#profileCard.active-status {
+background-color: #e6fffa;
+border-color: #38b2ac;
+}
+
+#profileImage {
+border-radius: 50%;
+width: 100px;
+height: 100px;
+object-fit: cover;
+margin-bottom: 10px;
+}
+
+button {
+display: block;
+width: 100%;
+margin: 8px 0;
+padding: 10px;
+border: none;
+border-radius: 6px;
+background-color: #007bff;
+color: white;
+cursor: pointer;
+font-size: 14px;
+}
+
+button:hover {
+background-color: #0056b3;
+}
+</style>
+</head>
+<body>
+
+<div id="profileCard">
+<img id="profileImage" image src ="https://www.marktechpost.com/wp-content/uploads/2025/07/a-professional-linkedin-headshot-photogr_0jcmb0R9Sv6nW5XK-zkPHw_uARV5VW1ST6osLNlunoVWg.png" alt="Profile Picture">
+<h2 id="profileName">John Doe</h2>
+<p id="profileRole">Software Developer</p>
+<p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+<button id="updateNameBtn">Update Name</button>
+<button id="updateRoleBtn">Update Role</button>
+<button id="toggleStatusBtn">Toggle Active Status</button>
+<!-- Task 3 Bonus Button -->
+<button id="changeImageBtn">Change Image</button>
+</div>
+
+<script>
+// Select HTML elements
+const profileCard = document.getElementById('profileCard');
+const profileImage = document.getElementById('profileImage');
+const profileName = document.getElementById('profileName');
+const profileRole = document.getElementById('profileRole');
+
+const updateNameBtn = document.getElementById('updateNameBtn');
+const updateRoleBtn = document.getElementById('updateRoleBtn');
+const toggleStatusBtn = document.getElementById('toggleStatusBtn');
+const changeImageBtn = document.getElementById('changeImageBtn');
+
+// Task 1: Update Name and Role
+updateNameBtn.addEventListener('click', () => {
+const newName = prompt('Enter a new name:');
+if (newName !== null && newName.trim() !== '') {
+profileName.textContent = newName;
+}
+});
+
+updateRoleBtn.addEventListener('click', () => {
+const newRole = prompt('Enter a new role:');
+if (newRole !== null && newRole.trim() !== '') {
+profileRole.textContent = newRole;
+}
+});
+
+// Task 2: Toggle Active Status
+toggleStatusBtn.addEventListener('click', () => {
+profileCard.classList.toggle('active-status');
+});
+
+// Task 3: Change Profile Image (Bonus)
+changeImageBtn.addEventListener('click', () => {
+const newImageUrl = prompt('Enter a new image');
+if (newImageUrl !== null && newImageUrl.trim() !== '') {
+profileImage.src = newImageUrl;
+}
+});
+</script>
+</body>
+</html>
